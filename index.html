@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#010207">
+  <title>Birthday Drone Show</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Full-viewport cinematic stage -->
+  <canvas id="stage-canvas" aria-label="Birthday Drone Show cinematic canvas"></canvas>
+
+  <!-- Cinematic overlays (presentation mode only) -->
+  <div id="hero-text-overlay" class="hero-text-overlay" hidden aria-live="polite"></div>
+  <div id="caption-overlay" class="caption-overlay" hidden aria-live="polite"></div>
+  <div id="nickname-sky" class="nickname-sky" hidden aria-hidden="true"></div>
+  <div id="message-overlay" class="message-overlay" hidden aria-live="polite">
+    <div id="message-text" class="message-text"></div>
+  </div>
+
+  <!-- Setup screen overlay (hidden during presentation mode) -->
+  <section id="setup-overlay" class="setup-overlay" aria-labelledby="setup-title">
+    <div class="setup-card">
+      <header class="setup-header">
+        <p class="eyebrow">LOCAL-FIRST &middot; PRIVATE &middot; OFFLINE</p>
+        <h1 id="setup-title">Birthday Drone Show</h1>
+        <p class="subtitle">
+          A cinematic night-sky celebration culminating in <strong id="finale-label">MY LOVE</strong>.
+          Your photos and music never leave this device.
+        </p>
+      </header>
+
+      <div class="setup-grid">
+        <div class="setup-group">
+          <h2>1. Local Photos</h2>
+          <p class="setting-desc">Photos stay private on this device and are converted locally into blue-noise drone formations.</p>
+          <div class="file-row">
+            <label for="photo-file" class="btn btn-secondary file-label" title="Select one or more local image files to convert into drone portraits">Choose Photos</label>
+            <input id="photo-file" type="file" accept="image/*" multiple class="sr-only">
+            <span id="photo-status" class="hint">or drop image(s) anywhere</span>
+          </div>
+          <div id="photo-chips" class="chip-row" aria-label="Selected local photos"></div>
+          <div class="selected-photo-meta">
+            <span>Editing:</span> <strong id="selected-photo-label">Photo 1 (photo_06)</strong>
+          </div>
+          <div class="slider-stack">
+            <div class="slider-control">
+              <div class="slider-head">
+                <label for="crop-zoom" title="Zooms into the currently selected photo only. Higher values bring faces closer; 100% keeps the full approved framing.">Crop Zoom</label>
+                <span id="crop-zoom-label" class="mono">100%</span>
+              </div>
+              <input id="crop-zoom" class="slider" type="range" min="1" max="2.5" step="0.05" value="1">
+              <span class="setting-desc">Selected photo only: drag right to zoom closer, left for full frame (100% default).</span>
+            </div>
+            <div class="slider-control">
+              <div class="slider-head">
+                <label for="crop-focus-y" title="Moves the vertical crop center for the currently selected photo when zoomed in.">Focus Y</label>
+                <span id="crop-focus-y-label" class="mono">50%</span>
+              </div>
+              <input id="crop-focus-y" class="slider" type="range" min="0" max="1" step="0.02" value="0.5">
+              <span class="setting-desc">Selected photo only: lower values shift up toward faces, higher shifts down.</span>
+            </div>
+          </div>
+          <div id="portrait-warnings" class="warning-box" role="alert" hidden></div>
+        </div>
+
+        <div class="setup-group">
+          <h2>2. Show &amp; Audio</h2>
+          <label class="field-label" for="custom-text-input" title="Optional text override used only by custom text scenes. Leave blank to keep the approved romantic arc.">Optional Custom Text (Latin / Telugu)</label>
+          <input id="custom-text-input" class="input-field" type="text" maxlength="24" placeholder="Leave blank for approved show arc">
+          <span class="setting-desc">Controls custom text drone formations only. Does not change MY LOVE ❤️ or approved messages.</span>
+
+          <div class="two-col">
+            <div class="field-block">
+              <label class="field-label" for="tier-select" title="Choose total drone fleet size. Higher counts show finer portrait detail at higher CPU/GPU cost.">Particle Tier</label>
+              <select id="tier-select" class="input-field">
+                <option value="standard">2,500 (faster)</option>
+                <option value="high">5,000 (default)</option>
+                <option value="ultra">8,000 (sharpest)</option>
+              </select>
+              <span class="setting-desc">2,500 = fastest · 5,000 = balanced default · 8,000 = finest detail.</span>
+            </div>
+            <div class="field-block">
+              <label class="field-label toggle-row" for="glow-toggle" title="Toggle between crisp drone dots and soft additive glow sprites on the preview canvas.">
+                <input id="glow-toggle" type="checkbox">
+                <span>Glow Sprites</span>
+              </label>
+              <span class="setting-desc">Off = crisp pinpoint dots. On = soft glowing halos around each drone.</span>
+            </div>
+          </div>
+
+          <div class="file-row">
+            <label for="music-file" class="btn btn-secondary file-label" title="Replace the embedded 150s 4-track Telugu movie BGM mix with your own local audio file">Choose Local Music</label>
+            <input id="music-file" type="file" accept="audio/*" class="sr-only">
+            <span id="music-file-name" class="hint">Loading embedded 150s mix...</span>
+          </div>
+
+          <div class="slider-stack">
+            <div class="slider-control">
+              <div class="slider-head">
+                <label for="music-volume" title="Controls background music loudness independently from firework sound effects.">Music Volume</label>
+                <span id="music-vol-label" class="mono">70%</span>
+              </div>
+              <input id="music-volume" class="slider" type="range" min="0" max="1" step="0.01" value="0.7">
+            </div>
+            <div class="slider-control">
+              <div class="slider-head">
+                <label for="sfx-volume" title="Controls procedural firework crackle/burst sounds independently from background music.">SFX Volume</label>
+                <span id="sfx-vol-label" class="mono">75%</span>
+              </div>
+              <input id="sfx-volume" class="slider" type="range" min="0" max="1" step="0.01" value="0.75">
+            </div>
+          </div>
+          <span class="setting-desc">Music = background soundtrack. SFX = firework burst sounds. Each can be muted separately.</span>
+        </div>
+      </div>
+
+      <div id="status-message" class="status-message" role="status" aria-live="polite">
+        Ready. Works offline with zero external dependencies.
+      </div>
+
+      <div class="setup-actions">
+        <button id="btn-start-show" type="button" class="btn btn-primary btn-lg">Start Cinematic Show</button>
+        <button id="btn-export-png-setup" type="button" class="btn">Save MY LOVE PNG</button>
+        <span id="video-cap-hint" class="hint mono">Video export: checking...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Presentation mode auto-hiding glass bar -->
+  <nav id="hud-bar" class="hud-bar" aria-label="Show playback controls" hidden>
+    <div class="hud-top">
+      <span id="hud-scene" class="hud-scene">Opening Atmosphere</span>
+      <span class="mono hud-time"><span id="hud-current">00:00.0</span> / <span id="hud-duration">01:08.0</span></span>
+    </div>
+    <input id="hud-seek" class="slider hud-seek" type="range" min="0" max="150" step="0.05" value="0" aria-label="Seek timeline">
+    <div class="hud-buttons">
+      <button id="btn-play-pause" type="button" class="hud-btn" title="Play / Pause (Space)">Pause</button>
+      <button id="btn-restart" type="button" class="hud-btn" title="Restart (R)">Restart</button>
+      <button id="btn-music-mute" type="button" class="hud-btn" aria-pressed="false" title="Mute Music (M)">Music On</button>
+      <button id="btn-sfx-mute" type="button" class="hud-btn" aria-pressed="false" title="Mute SFX (X)">SFX On</button>
+      <button id="btn-save-png" type="button" class="hud-btn" title="Save PNG (S)">Save PNG</button>
+      <button id="btn-exit-show" type="button" class="hud-btn" title="Exit to Setup (Esc)">Setup</button>
+    </div>
+  </nav>
+
+  <div id="drop-overlay" class="drop-overlay" hidden aria-hidden="true">
+    Drop local image(s) to add to show (never uploaded)
+  </div>
+
+  <!-- Classic scripts loaded in deterministic order for direct file:// compatibility -->
+  <script src="src/config/show-config.js"></script>
+  <script src="src/config/content-pack.js"></script>
+  <script src="src/config/master-timeline.js"></script>
+  <script src="assets/js/embedded-photos.js"></script>
+  <script src="assets/js/embedded-audio-150s.js"></script>
+  <script src="src/core/math.js"></script>
+  <script src="src/core/rng.js"></script>
+  <script src="src/core/spatial-hash.js"></script>
+  <script src="src/text/vector-glyphs.js"></script>
+  <script src="src/text/unicode-sampler.js"></script>
+  <script src="src/formations/shapes.js"></script>
+  <script src="src/matching/band-matcher.js"></script>
+  <script src="src/portrait/blue-noise-portrait.js"></script>
+  <script src="src/portrait/portrait-pipeline.js"></script>
+  <script src="src/engine/particle-pool.js"></script>
+  <script src="src/engine/choreographer.js"></script>
+  <script src="src/effects/fireworks.js"></script>
+  <script src="src/render/skyline-cache.js"></script>
+  <script src="src/render/cinematic-renderer.js"></script>
+  <script src="src/export/png-export.js"></script>
+  <script src="src/audio/audio-context.js"></script>
+  <script src="src/audio/music-engine.js"></script>
+  <script src="src/audio/sfx-engine.js"></script>
+  <script src="src/audio/audio-sync.js"></script>
+  <script src="src/engine/show-clock.js"></script>
+  <script src="src/ui/app-ui.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
